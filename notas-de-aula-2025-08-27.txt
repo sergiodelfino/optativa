@@ -1,0 +1,58 @@
+Criar o diretório
+mkdir data
+
+Iniciar o MongoDB
+mongod -dbpath /workspaces/optativa/data
+
+Iniciar o shell
+mongosh
+
+Criar ou Utilizar um Banco de Dados
+use unifio
+
+Excluir um Banco de Dados
+db.dropDatabase()
+
+Criar uma Coleção sem Documentos
+db.createCollection('alunos')
+
+Inserir um Documento em uma Coleção
+Observação: Se a coleção não existir ela será criada
+db.produtos.insertOne(
+    {
+        nome: 'Coca Cola 2 Litros',
+        quantidade: 10,
+        preco: 11.35,
+        validade: Date('2026-01-15'),
+        ativo: true
+    }
+)
+
+_id: 68afac10657beea26d89b03d
+
+db.produtos.insertOne(
+    {
+        nome: 'Coca Cola 2 Litros',
+        quantidade: 10,
+        preco: 11.35,
+        validade: Date('2026-01-15'),
+        ativo: true
+    }
+)
+
+Remover a Coleção
+db.produtos.drop()
+
+Listar Bancos de Dados
+show dbs
+
+Listar as Coleções
+show collections
+
+Listar os Documentos
+db.produtos.find()
+db.produtos.find(
+    {
+        _id: ObjectId('68afafcc657beea26d89b03e')
+    }
+)
